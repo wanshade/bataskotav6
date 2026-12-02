@@ -57,6 +57,7 @@ function BookingSuccessContent() {
   const bookingId = searchParams.get('bookingId') || '-';
   const hasDokumentasi = searchParams.get('dokumentasi') === '1';
   const hasWasit = searchParams.get('wasit') === '1';
+  const hasAddOns = hasDokumentasi || hasWasit;
 
   const bankName = process.env.NEXT_PUBLIC_BANK_NAME || 'Bank Mandiri';
   const bankAccount = process.env.NEXT_PUBLIC_BANK_ACCOUNT_NUMBER || '1610016475977';
@@ -107,18 +108,25 @@ function BookingSuccessContent() {
                 <div><dt className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-neutral-500"><Clock className="h-3 w-3" />Jadwal</dt><dd className="mt-1 font-mono text-sm">{time}</dd></div>
               </dl>
 
-              {(hasDokumentasi || hasWasit) && (
+              {hasAddOns && (
                 <div className="mt-6 border-t border-[#c9c5ba] pt-5 dark:border-neutral-700">
                   <p className="text-[10px] uppercase tracking-wider text-neutral-500">Layanan tambahan</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {hasDokumentasi && <span className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-xs dark:border-neutral-700 dark:bg-neutral-900"><Camera className="h-3.5 w-3.5" />Dokumentasi</span>}
                     {hasWasit && <span className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-xs dark:border-neutral-700 dark:bg-neutral-900"><Flag className="h-3.5 w-3.5" />Wasit</span>}
                   </div>
-                  <p className="mt-3 text-xs text-amber-700 dark:text-amber-400">Harga layanan tambahan dikonfirmasi melalui WhatsApp dan belum termasuk total lapangan.</p>
                 </div>
               )}
 
-              <div className="mt-6 flex items-end justify-between border-t border-[#c9c5ba] pt-5 dark:border-neutral-700"><span className="text-sm font-semibold">Total lapangan</span><strong className="font-mono text-2xl">{price}</strong></div>
+              <div className="mt-6 border-t border-[#c9c5ba] pt-5 dark:border-neutral-700">
+                <div className="flex items-end justify-between gap-3">
+                  <span className="text-sm font-semibold">Biaya sewa lapangan</span>
+                  <strong className="font-mono text-2xl">{price}</strong>
+                </div>
+                {hasAddOns && (
+                  <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">Biaya layanan tambahan belum termasuk dan akan dikonfirmasi via WhatsApp.</p>
+                )}
+              </div>
             </div>
           </section>
 
