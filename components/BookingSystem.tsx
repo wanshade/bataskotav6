@@ -36,6 +36,7 @@ type PublicBooking = {
 };
 
 const DATES_PER_PAGE = 5;
+const bankAccountName = process.env.NEXT_PUBLIC_BANK_ACCOUNT_NAME || 'CV BATAS KOTA POINT';
 
 export function BookingSystem() {
   const router = useRouter();
@@ -222,7 +223,6 @@ export function BookingSystem() {
 
         const bankName = process.env.NEXT_PUBLIC_BANK_NAME || 'Bank Mandiri';
         const bankAccount = process.env.NEXT_PUBLIC_BANK_ACCOUNT_NUMBER || '1610016475977';
-        const bankAccountName = process.env.NEXT_PUBLIC_BANK_ACCOUNT_NAME || 'CV BATAS KOTA POINT';
         const endpoint = process.env.NEXT_PUBLIC_WHATSAPP_API_ENDPOINT || '';
 
         if (endpoint) {
@@ -449,7 +449,7 @@ export function BookingSystem() {
                 </button>
                 <div id="booking-transfer-warning" className="flex items-start gap-2.5 rounded-md border border-rose-200 bg-rose-50 p-3 text-xs leading-relaxed text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300">
                   <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                  <p><strong>PERINGATAN:</strong> Transfer hanya ke rekening atas nama <strong>CV BATAS KOTA POINT</strong>. Kami tidak bertanggung jawab atas transfer ke rekening lain.</p>
+                  <p><strong>PERINGATAN:</strong> Transfer hanya ke rekening atas nama <strong>{bankAccountName}</strong>. Kami tidak bertanggung jawab atas transfer ke rekening lain.</p>
                 </div>
                 <p className="flex items-start justify-center gap-1.5 pt-2 text-center font-mono text-[10px] leading-relaxed text-neutral-500"><Shield className="mt-0.5 h-3.5 w-3.5 shrink-0" />Booking berstatus pending sampai pembayaran dikonfirmasi admin.</p>
               </form>
