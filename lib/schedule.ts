@@ -35,6 +35,23 @@ export const TIME_SLOTS = [
   '22.00 - 24.00',
 ] as const;
 
+// Periode puasa (inklusif, format YYYY-MM-DD). Pada tanggal ini semua slot
+// mundur RAMADAN_SHIFT_HOURS jam. Tambahkan periode baru setiap tahun.
+// Tanggal 2027 masih perkiraan: sesuaikan setelah penetapan resmi.
+export const RAMADAN_PERIODS = [
+  { start: '2027-02-08', end: '2027-03-09' },
+];
+export const RAMADAN_SHIFT_HOURS = 1;
+
+export const isRamadan = (date: Date): boolean => {
+  const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
+  const key = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return RAMADAN_PERIODS.some((p) => key >= p.start && key <= p.end);
+};
+
+export const getOpeningHours = (date: Date): string =>
+  isRamadan(date) ? '07:00 - 01:00 WITA' : '06:00 - 24:00 WITA';
+
 // Default pricing (used to seed the DB and as fallback if DB is unavailable)
 export const DEFAULT_SCHEDULE: ScheduleData = {
   Senin_sd_Kamis: [
@@ -107,18 +124,32 @@ export type ExpandedSlot = {
   price: number;
 };
 
+// "22.00 - 24.00" -> "23.00 - 01.00"
+const shiftSlotLabel = (label: string, hours: number): string =>
+  label
+    .split(' - ')
+    .map((time) => {
+      const [hour, minute = '00'] = time.split('.');
+      const total = Number(hour) + hours;
+      const shifted = total > 24 ? total - 24 : total;
+      return `${shifted < 10 ? '0' : ''}${shifted}.${minute}`;
+    })
+    .join(' - ');
+
+// Harga selalu dicari dengan slot normal; hanya label jam yang digeser saat puasa.
 export const getExpandedSlots = (
-  dayKey: string,
+  date: Date,
   schedule: ScheduleData = DEFAULT_SCHEDULE
 ): ExpandedSlot[] => {
+  const dayKey = getDayKey(date);
+  const shift = isRamadan(date) ? RAMADAN_SHIFT_HOURS : 0;
   const raw = schedule[dayKey] || DEFAULT_SCHEDULE[dayKey] || [];
   const slots: ExpandedSlot[] = [];
 
   raw.forEach((item) => {
-    const [startStr, endStr] = item.jam.split(' - ');
-    const start = parseFloat(startStr.replace('.', '.'));
-    const end = parseFloat(endStr.replace('.', '.'));
-    slots.push({ start, end, label: item.jam, price: item.harga });
+    const label = shift ? shiftSlotLabel(item.jam, shift) : item.jam;
+    const { start, end } = parseTimeSlot(label);
+    slots.push({ start, end, label, price: item.harga });
   });
 
   const uniqueMap = new Map<string, ExpandedSlot>();
@@ -130,7 +161,8 @@ export const parseTimeSlot = (slot: string) => {
   const [startStr, endStr] = slot.split(' - ');
   const start = parseFloat(startStr.replace('.', '.'));
   const end = parseFloat(endStr.replace('.', '.'));
-  return { start, end };
+  // Slot lewat tengah malam, mis. "23.00 - 01.00" -> 23 sampai 25
+  return { start, end: end <= start ? end + 24 : end };
 };
 
 export const hasTimeOverlap = (slot1: string, slot2: string): boolean => {

@@ -23,7 +23,7 @@ import {
   DEFAULT_SCHEDULE,
   type ScheduleData,
   formatPrice,
-  getDayKey,
+  getOpeningHours,
   getExpandedSlots,
   hasTimeOverlap,
 } from '@/lib/schedule';
@@ -116,7 +116,7 @@ export function BookingSystem() {
   }, [formattedDate]);
 
   const availableSlots = useMemo(
-    () => getExpandedSlots(getDayKey(selectedDate), schedule),
+    () => getExpandedSlots(selectedDate, schedule),
     [schedule, selectedDate],
   );
 
@@ -297,7 +297,7 @@ export function BookingSystem() {
             Pilih tanggal dan jadwal bermain Anda. Harga dan ketersediaan ditampilkan pada setiap sesi.
           </p>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-xs text-neutral-600 dark:text-neutral-300">
-            <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-neutral-600 dark:text-neutral-300" />06:00 - 24:00 WITA</li>
+            <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-neutral-600 dark:text-neutral-300" />{getOpeningHours(selectedDate)}</li>
             <li className="flex items-center gap-2"><Flag className="h-4 w-4 text-neutral-600 dark:text-neutral-300" />Wasit opsional</li>
             <li className="flex items-center gap-2"><Camera className="h-4 w-4 text-neutral-600 dark:text-neutral-300" />Dokumentasi opsional</li>
           </ul>

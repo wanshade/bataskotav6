@@ -16,7 +16,6 @@ import {
   type ScheduleData,
   DEFAULT_SCHEDULE,
   formatPrice,
-  getDayKey,
   getExpandedSlots,
   hasTimeOverlap,
 } from '@/lib/schedule';
@@ -71,8 +70,7 @@ export default function AddBookingForm({ onSuccess, onCancel }: AddBookingFormPr
   const visibleDates = dates.slice(dateScrollIndex, dateScrollIndex + 7);
 
   const availableSlots = useMemo(() => {
-    const key = getDayKey(selectedDate);
-    return getExpandedSlots(key, schedule);
+    return getExpandedSlots(selectedDate, schedule);
   }, [selectedDate, schedule]);
 
   const formattedDate = selectedDate.toLocaleDateString('id-ID', { 
