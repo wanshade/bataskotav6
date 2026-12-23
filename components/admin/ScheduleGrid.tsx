@@ -5,7 +5,6 @@ import {
   type ScheduleData,
   DEFAULT_SCHEDULE,
   formatPrice,
-  getDayKey,
   getExpandedSlots,
   hasTimeOverlap,
 } from '@/lib/schedule';
@@ -175,8 +174,7 @@ export default function ScheduleGrid({ refreshSignal = 0 }: ScheduleGridProps) {
   const visibleDates = dates.slice(dateScrollIndex, dateScrollIndex + 7); // Show 7 for admin
 
   const availableSlots = useMemo(() => {
-    const key = getDayKey(selectedDate);
-    return getExpandedSlots(key, schedule);
+    return getExpandedSlots(selectedDate, schedule);
   }, [selectedDate, schedule]);
 
   const handleNextDates = () => {

@@ -1,3 +1,4 @@
+import { OpeningHours } from '@/components/OpeningHours';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { adminWhatsAppDisplay, adminWhatsAppUrl } from '@/lib/contact';
@@ -11,7 +12,7 @@ export function LocationAmenities() {
           <h2 id="location-title" className="mt-4 text-5xl font-medium leading-[1.05] sm:text-6xl">Meet us at<br />Batas Kota.</h2>
           <address className="mt-7 max-w-md text-base not-italic leading-8 text-white/65">TGH. Zainuddin Abdul Majid Street, Selong, East Lombok, West Nusa Tenggara 83652, Indonesia</address>
           <dl className="mt-8 grid gap-6 border-y border-white/20 py-6 sm:grid-cols-2">
-            <div><dt className="text-xs text-white/45">Open daily</dt><dd className="mt-2 text-sm font-medium">06:00 - 24:00 WITA</dd></div>
+            <div><dt className="text-xs text-white/45">Open daily</dt><dd className="mt-2 text-sm font-medium"><OpeningHours /></dd></div>
             <div><dt className="text-xs text-white/45">Contact</dt><dd className="mt-2 text-sm font-medium"><a href={adminWhatsAppUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">{adminWhatsAppDisplay}</a></dd></div>
           </dl>
           <div className="mt-7 flex flex-wrap gap-6">

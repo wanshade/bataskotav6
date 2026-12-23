@@ -8,7 +8,6 @@ import {
   type ScheduleData,
   DEFAULT_SCHEDULE,
   formatPrice,
-  getDayKey,
   getExpandedSlots,
   hasTimeOverlap,
 } from '@/lib/schedule';
@@ -101,8 +100,7 @@ const BookingSection: React.FC = () => {
   const visibleDates = dates.slice(dateScrollIndex, dateScrollIndex + 5); // Show 5 at a time on desktop
 
   const availableSlots = useMemo(() => {
-    const key = getDayKey(selectedDate);
-    return getExpandedSlots(key, schedule);
+    return getExpandedSlots(selectedDate, schedule);
   }, [selectedDate, schedule]);
 
   const handleNextDates = () => {

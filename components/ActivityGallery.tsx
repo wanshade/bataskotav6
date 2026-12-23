@@ -1,3 +1,4 @@
+import { OpeningHours } from '@/components/OpeningHours';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -42,7 +43,7 @@ export function ActivityGallery() {
         </div>
         <div className="mt-8 flex flex-wrap justify-between gap-3 border-t border-black/20 pt-5 text-xs text-black/55">
           <span>Batas Kota Arena in photos</span>
-          <span>Open daily / 06:00 - 24:00 WITA</span>
+          <span>Open daily / <OpeningHours /></span>
         </div>
       </div>
     </section>

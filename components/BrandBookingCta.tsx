@@ -1,3 +1,4 @@
+import { OpeningHours } from '@/components/OpeningHours';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -14,7 +15,7 @@ export function BrandBookingCta() {
         </div>
         <div className="mt-14 flex flex-wrap justify-between gap-3 border-t border-black/25 pt-5 text-sm text-black/70">
           <span>Book Batas Kota Arena online</span>
-          <span>Every day, 06:00 - 24:00 WITA</span>
+          <span>Every day, <OpeningHours /></span>
         </div>
       </div>
     </section>
